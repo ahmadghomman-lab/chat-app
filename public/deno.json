@@ -1,0 +1,1 @@
+{"tasks":{"dev":"deno run --unstable-kv --allow-net --allow-env --watch main.js","start":"deno run --unstable-kv --allow-net --allow-env main.js"},"unstable":["kv"]}
