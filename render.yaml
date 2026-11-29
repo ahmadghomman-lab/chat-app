@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: chat-app
+    runtime: node
+    plan: free
+    buildCommand: "echo no build step needed"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production

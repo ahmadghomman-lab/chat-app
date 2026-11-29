@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075E54">
+<title>Chat App — AI Dost ke saath</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ======== AUTH ======== -->
+<div id="authView" class="view">
+  <div class="auth-box">
+    <div class="logo">💬</div>
+    <h1>Chat App</h1>
+    <p class="tagline">Contacts se chat karo, group banao,<br>aur <b>AI Dost</b> se <b>@ai</b> likh kar kuch bhi poochho.</p>
+    <div class="tabs">
+      <button id="tabLogin" class="tab active" type="button">Login</button>
+      <button id="tabSignup" class="tab" type="button">Sign Up</button>
+    </div>
+    <form id="authForm">
+      <input id="authName" type="text" placeholder="Apna naam (masalan: Ahmed Khan)" autocomplete="name" style="display:none">
+      <input id="authUsername" type="text" placeholder="Username (masalan: ahmed123)" autocomplete="username" autocapitalize="none">
+      <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+      <div id="authError" class="error"></div>
+      <button id="authSubmit" class="primary-btn" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<!-- ======== APP ======== -->
+<div id="appView" class="view" style="display:none">
+
+  <!-- Chat list panel -->
+  <section id="listPanel" class="panel">
+    <header class="app-header">
+      <div>
+        <div class="app-title">Chat App</div>
+        <div id="meLine" class="me-line"></div>
+      </div>
+      <button id="logoutBtn" class="header-btn" type="button" title="Logout">⎋</button>
+    </header>
+    <div class="list-actions">
+      <button id="newChatBtn" class="action-btn" type="button">➕ Nayi Chat</button>
+      <button id="newGroupBtn" class="action-btn" type="button">👥 Group Banao</button>
+    </div>
+    <div id="chatList" class="chat-list"></div>
+  </section>
+
+  <!-- Conversation panel -->
+  <section id="chatPanel" class="panel" style="display:none">
+    <header class="app-header">
+      <button id="backBtn" class="header-btn" type="button">←</button>
+      <div class="chat-head-info">
+        <div id="chatTitle" class="app-title">Chat</div>
+        <div id="chatSubtitle" class="me-line"></div>
+      </div>
+    </header>
+    <div id="messages" class="messages"></div>
+    <div id="typingLine" class="typing-line" style="display:none">AI Dost typing…</div>
+    <form id="sendForm" class="send-form">
+      <input id="msgInput" type="text" placeholder="Message likho… (@ai likh kar AI se poochho)" autocomplete="off">
+      <button class="send-btn" type="submit">➤</button>
+    </form>
+  </section>
+</div>
+
+<!-- ======== NEW CHAT / CONTACTS MODAL ======== -->
+<div id="peopleModal" class="modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="peopleTitle">Nayi Chat</span>
+      <button id="peopleClose" class="header-btn dark" type="button">✕</button>
+    </div>
+    <input id="peopleSearch" type="text" placeholder="Username ya naam se search karo…" autocapitalize="none">
+    <div id="groupNameRow" style="display:none">
+      <input id="groupName" type="text" placeholder="Group ka naam (masalan: Cricket Dost)">
+      <label class="ai-toggle"><input id="includeAI" type="checkbox" checked> 🤖 AI Dost ko group mein shamil karo</label>
+      <button id="createGroupBtn" class="primary-btn" type="button">Group Banao</button>
+    </div>
+    <div id="peopleList" class="people-list"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

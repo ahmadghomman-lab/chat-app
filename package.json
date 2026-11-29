@@ -1,0 +1,1 @@
+{"description":"Standalone chat app with contacts, groups and an AI participant (AI Dost). Zero dependencies — runs on plain Node.js.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"chat-app-deploy","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
